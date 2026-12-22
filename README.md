@@ -13,14 +13,18 @@ so the wage is 1.
 Scope: the closed-economy equilibrium and the open-economy cutoffs. This is not a
 formalization of the whole paper; see [Not covered](#not-covered).
 
-## Status: everything is proved
+## Status
 
-All 26 theorems are proved, with no `sorry`. Each one depends only on Lean's three
+The 26 theorems in [STATEMENTS.md](STATEMENTS.md) are proved, with no `sorry`. Each one depends only on Lean's three
 standard axioms: `propext`, `Classical.choice` and `Quot.sound`.
 
 Lean checks the proofs. It cannot check that the definitions and statements match
 the economics; a reader has to do that. [STATEMENTS.md](STATEMENTS.md) gives every
 statement in plain English and in maths, with the reason for each assumption.
+
+**In progress on this branch:** 8 further statements that close the open economy
+(Theorems 9 to 11) are written but not proved; they still contain `sorry`, so
+`scripts/check.sh` fails here on purpose. See [STATEMENTS_OPEN.md](STATEMENTS_OPEN.md).
 
 ## What is proved
 

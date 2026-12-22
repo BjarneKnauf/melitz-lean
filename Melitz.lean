@@ -9,3 +9,8 @@ import Melitz.T6_Walras
 import Melitz.T7_Pareto
 import Melitz.T8_OpenEconomy
 import Melitz.S_Integrability
+import Melitz.OpenDefinitions
+import Melitz.T9_OpenEquilibrium
+import Melitz.T10_OpenWalras
+import Melitz.T11_GainsFromTrade
+import Melitz.S_OpenIntegrability

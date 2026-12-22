@@ -7,3 +7,15 @@ authors:
     given-names: Bjarne
 date-released: 2026-12-22
 license: MIT
+repository-code: "https://github.com/BjarneKnauf/melitz-lean"
+abstract: >-
+  A formalization in Lean 4 with Mathlib of the static, free-entry Melitz (2003)
+  trade model with heterogeneous firms. It proves existence and uniqueness of the
+  closed- and open-economy equilibrium and the gains from trade in the real wage.
+keywords:
+  - Melitz model
+  - heterogeneous firms
+  - international trade
+  - economics
+  - formal verification
+  - Lean 4

@@ -1,5 +1,9 @@
 name = "melitz"
 version = "0.1.0"
+description = "The static Melitz (2003) trade model with heterogeneous firms: equilibrium existence and uniqueness, and gains from trade."
+keywords = ["economics", "international-trade", "melitz-model"]
+homepage = "https://github.com/BjarneKnauf/melitz-lean"
+license = "MIT"
 defaultTargets = ["Melitz"]
 # Plain Lean files (no `module` header) are used on purpose; this silences a Lake notice about it.
 allowNonModules = true

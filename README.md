@@ -1,11 +1,12 @@
 # The Melitz (2003) model in Lean 4
 
 This project formalizes the static, free-entry version of the Melitz (2003) model of
-international trade with heterogeneous firms, and proves its main results: a unique
-equilibrium in the closed and open economy, and the gains from trade. It is written in [Lean 4](https://lean-lang.org), using the
-[Mathlib](https://github.com/leanprover-community/mathlib4) library. Lean is a
-language in which definitions and theorems are written precisely enough for a
-computer to check the proofs.
+international trade with heterogeneous firms. It proves that the closed and the open
+economy each have a unique equilibrium, and derives the gains from trade in the real
+wage. It is written in [Lean 4](https://lean-lang.org) with the
+[Mathlib](https://github.com/leanprover-community/mathlib4) library. Lean is a language
+in which definitions and theorems are written precisely enough for a computer to check
+the proofs.
 
 The model: firms pay an entry cost, draw a productivity, and then decide whether
 to produce and, in the open economy, whether to export. Labour is the numeraire,

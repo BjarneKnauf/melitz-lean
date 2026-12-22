@@ -10,21 +10,19 @@ The model: firms pay an entry cost, draw a productivity, and then decide whether
 to produce and, in the open economy, whether to export. Labour is the numeraire,
 so the wage is 1.
 
-Scope: the closed-economy equilibrium and the open-economy cutoffs. This is not a
-formalization of the whole paper; see [Not covered](#not-covered).
+Scope: the closed-economy equilibrium, the open-economy equilibrium with identical
+countries, and the gains from trade. This is not a formalization of the whole paper;
+see [Not covered](#not-covered).
 
-## Status
+## Status: everything is proved
 
-The 26 theorems in [STATEMENTS.md](STATEMENTS.md) are proved, with no `sorry`. Each one depends only on Lean's three
+All 34 theorems are proved, with no `sorry`. Each one depends only on Lean's three
 standard axioms: `propext`, `Classical.choice` and `Quot.sound`.
 
 Lean checks the proofs. It cannot check that the definitions and statements match
-the economics; a reader has to do that. [STATEMENTS.md](STATEMENTS.md) gives every
+the economics; a reader has to do that. [STATEMENTS.md](STATEMENTS.md) (Theorems 1 to
+8) and [STATEMENTS_OPEN.md](STATEMENTS_OPEN.md) (Theorems 9 to 11) give every
 statement in plain English and in maths, with the reason for each assumption.
-
-**In progress on this branch:** 8 further statements that close the open economy
-(Theorems 9 to 11) are written but not proved; they still contain `sorry`, so
-`scripts/check.sh` fails here on purpose. See [STATEMENTS_OPEN.md](STATEMENTS_OPEN.md).
 
 ## What is proved
 
@@ -43,10 +41,20 @@ statement in plain English and in maths, with the reason for each assumption.
    `J(x) = (φmin/x)^k (σ-1)/(k-σ+1)`. The cutoff satisfies `φd ≥ φmin` exactly when
    `fe(k-σ+1) ≤ fd(σ-1)`, and then
    `φd = φmin (fd(σ-1)/(fe(k-σ+1)))^(1/k)`.
-8. **Open economy.** `φx = τ(fx/fd)^(1/(σ-1)) φd` and
+8. **Open-economy cutoffs.** `φx = τ(fx/fd)^(1/(σ-1)) φd` and
    `fd J(φd) + n fx J(φx) = fe`. The solution exists and is unique, and `φx > φd`.
    The cutoff `φd` is at least its autarky level, and strictly higher exactly when
    `J(φx) > 0`.
+
+9. **Open-economy equilibrium.** The export price `τσ/((σ-1)φ)` is optimal. An
+   equilibrium `(A, φd, φx, Me)` exists and is unique, with
+   `Me = L/(σ(fe + fd(1 - G(φd)) + n fx(1 - G(φx))))`. Some firms export exactly when
+   `J(φx) > 0`.
+10. **Open-economy Walras check.** `A = P^(σ-1)`, with `P` the price index over home
+    and imported varieties.
+11. **Gains from trade.** The real wage relative to autarky equals `φd/φa`, the ratio of
+    the domestic cutoffs. Trade never lowers the real wage, and raises it exactly when
+    some firms export.
 
 A supplement proves that every integral in the definitions converges. This matters
 because Lean gives a divergent integral the value 0.
@@ -92,6 +100,11 @@ skip this step.
 | [`Melitz/T7_Pareto.lean`](Melitz/T7_Pareto.lean) | Theorem 7a–d: closed forms with Pareto productivity |
 | [`Melitz/T8_OpenEconomy.lean`](Melitz/T8_OpenEconomy.lean) | Theorem 8a–f: domestic and export cutoffs, comparison with autarky; which firms produce and export |
 | [`Melitz/S_Integrability.lean`](Melitz/S_Integrability.lean) | Supplement: the integrals in the definitions converge |
+| [`Melitz/OpenDefinitions.lean`](Melitz/OpenDefinitions.lean) | Export price, open-economy labour market clearing, equilibrium, price index, real wage |
+| [`Melitz/T9_OpenEquilibrium.lean`](Melitz/T9_OpenEquilibrium.lean) | Theorem 9a–d: export pricing, a unique open-economy equilibrium, masses of firms |
+| [`Melitz/T10_OpenWalras.lean`](Melitz/T10_OpenWalras.lean) | Theorem 10: Walras check in the open economy |
+| [`Melitz/T11_GainsFromTrade.lean`](Melitz/T11_GainsFromTrade.lean) | Theorem 11a–b: gains from trade in the real wage |
+| [`Melitz/S_OpenIntegrability.lean`](Melitz/S_OpenIntegrability.lean) | Supplement: the new open-economy integrals converge |
 | [`Melitz.lean`](Melitz.lean) | Imports all of the above |
 | [`scripts/check.sh`](scripts/check.sh) | Builds, then checks for `sorry` and custom axioms |
 
@@ -118,9 +131,9 @@ Here `J(x)` is the integral of `((φ/x)^(σ-1) - 1) g(φ)` over `φ > x`.
 
 ## Where the textbook version needs an extra condition
 
-- **Trade raises the cutoff strictly only if some firms export.** If productivity is
-  bounded and trade costs are high enough, `J(φx) = 0`, nobody exports, and the cutoff
-  stays at its autarky level.
+- **Trade raises the cutoff and the real wage strictly only if some firms export.** If productivity is
+  bounded and trade costs are high enough, `J(φx) = 0`, nobody exports, and both
+  stay at their autarky levels.
 - **J is strictly decreasing only where it is positive.** With bounded productivity,
   `J` is flat at 0 above the highest productivity.
 - **The Pareto closed form needs `fe(k-σ+1) ≤ fd(σ-1)`.** Otherwise `φd < φmin`, every
@@ -137,9 +150,9 @@ In the other direction, `g > 0` everywhere is not needed.
 - Asymmetric countries.
 - Consumer theory: CES demand `q = L A p^(-σ)` and the price index formula are taken
   as given, not derived from utility maximization.
-- Labour market clearing, the mass of firms and the price index in the open economy.
 - Dynamics, including the exit shock of the original paper.
-- Welfare.
+- Welfare as utility. Gains from trade are stated for the real wage `1/P`; that this is
+  utility per head relies on consumer theory, which is not formalized.
 
 ## Reference
 

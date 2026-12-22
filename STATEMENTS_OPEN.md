@@ -1,6 +1,6 @@
-# Open-economy extension: statements for approval
+# Open-economy extension: the approved statements
 
-**The 8 theorems below are not proved yet.** They compile with `sorry` in place of their proofs. The 26 theorems in [STATEMENTS.md](STATEMENTS.md) are proved and have not changed.
+The 8 statements below were approved before any proof was written and have not changed since. All of them are now proved. They build on the 26 theorems in [STATEMENTS.md](STATEMENTS.md).
 
 This extension adds labour market clearing, the mass of firms, the price index and the gains from trade to the open economy. The assumptions on primitives are the ones already listed in `STATEMENTS.md`; nothing is added to them.
 

@@ -217,4 +217,4 @@ Lean gives a divergent integral the value 0, which could make a definition silen
 2. **Producers are φ > φd, not φ ≥ φd.** One productivity level has zero mass, so no integral changes.
 3. **"Strictly higher iff J(φx) > 0" is a real qualification.** If g has bounded support and trade costs are high, nobody exports, J(φx) = 0 and the cutoff stays at its autarky level. The textbook claim of a strict increase needs some firms to export.
 4. **A few hypotheses are redundant but kept for readability.** For example, free entry already forces A > 0, and `hg` already forces k > σ-1 and φmin > 0. They exclude nothing.
-5. **The open economy stops at the cutoffs.** As in your brief, there is no labour market clearing, mass of firms or price index for the open economy.
+5. **Theorem 8 stops at the cutoffs.** Labour market clearing, the masses of firms and the price index for the open economy are in the extension, [STATEMENTS_OPEN.md](STATEMENTS_OPEN.md).

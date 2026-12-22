@@ -1,6 +1,6 @@
 import Melitz
 
-/-! Prints the axioms behind each of the 26 approved theorems. Run by `scripts/check.sh`. -/
+/-! Prints the axioms behind each of the approved theorems. Run by `scripts/check.sh`. -/
 
 #print axioms Melitz.Economy.integrals_converge
 #print axioms Melitz.OpenEconomy.integral_converges
@@ -28,3 +28,11 @@ import Melitz
 #print axioms Melitz.OpenEconomy.domesticCutoff_lt_exportCutoff
 #print axioms Melitz.OpenEconomy.autarky_comparison
 #print axioms Melitz.OpenEconomy.open_selection
+#print axioms Melitz.OpenEconomy.export_pricing
+#print axioms Melitz.OpenEconomy.exists_unique_open_equilibrium
+#print axioms Melitz.OpenEconomy.open_mass_of_entrants
+#print axioms Melitz.OpenEconomy.open_masses_of_firms
+#print axioms Melitz.OpenEconomy.open_walras
+#print axioms Melitz.OpenEconomy.realWage_ratio
+#print axioms Melitz.OpenEconomy.gains_from_trade
+#print axioms Melitz.OpenEconomy.export_integrals_converge

@@ -1,4 +1,4 @@
-import Melitz.Definitions
+import Melitz.T3_J
 
 /-! # Theorem 7: Pareto productivity -/
 

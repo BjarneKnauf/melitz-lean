@@ -1,4 +1,4 @@
-import Melitz.Definitions
+import Melitz.Lemmas
 
 /-! # Theorem 3: properties of J -/
 

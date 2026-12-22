@@ -1,4 +1,5 @@
 import Melitz.Definitions
+import Melitz.Lemmas
 import Melitz.T1_Pricing
 import Melitz.T2_FreeEntry
 import Melitz.T3_J

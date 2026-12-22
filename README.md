@@ -136,3 +136,9 @@ In the other direction, `g > 0` everywhere is not needed.
 
 Melitz, M. J. (2003). "The Impact of Trade on Intra-Industry Reallocations and
 Aggregate Industry Productivity." *Econometrica*, 71(6), 1695–1725.
+
+## Licence and citation
+
+Anyone may use, change and share this project under the [MIT License](LICENSE), as
+long as the copyright notice stays with it. If you use it in your work, please cite
+it; the details are in [CITATION.cff](CITATION.cff).

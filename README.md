@@ -10,6 +10,9 @@ The model: firms pay an entry cost, draw a productivity, and then decide whether
 to produce and, in the open economy, whether to export. Labour is the numeraire,
 so the wage is 1.
 
+Scope: the closed-economy equilibrium and the open-economy cutoffs. This is not a
+formalization of the whole paper; see [Not covered](#not-covered).
+
 ## Status: everything is proved
 
 All 26 theorems are proved, with no `sorry`. Each one depends only on Lean's three
@@ -128,7 +131,9 @@ In the other direction, `g > 0` everywhere is not needed.
 ## Not covered
 
 - Asymmetric countries.
-- Labour market clearing and the mass of firms in the open economy.
+- Consumer theory: CES demand `q = L A p^(-σ)` and the price index formula are taken
+  as given, not derived from utility maximization.
+- Labour market clearing, the mass of firms and the price index in the open economy.
 - Dynamics, including the exit shock of the original paper.
 - Welfare.
 

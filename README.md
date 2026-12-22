@@ -10,18 +10,39 @@ The model: firms pay an entry cost, draw a productivity, and then decide whether
 to produce and, in the open economy, whether to export. Labour is the numeraire,
 so the wage is 1.
 
-## Status: Stage 1, nothing is proved yet
+## Status: everything is proved
 
-- **Stage 1 (now).** All definitions and theorem statements are written. Every
-  proof is still `sorry`, Lean's placeholder for a missing proof. The statements
-  are waiting for the author's approval.
-- **Stage 2 (next).** The proofs.
+All 26 theorems are proved, with no `sorry`. Each one depends only on Lean's three
+standard axioms: `propext`, `Classical.choice` and `Quot.sound`.
 
-Until then, read every theorem here as a claim. `lake build` succeeding means
-only that the statements are well formed. Lean marks each missing proof with a
-warning that mentions `sorry`; those warnings are expected.
+Lean checks the proofs. It cannot check that the definitions and statements match
+the economics; a reader has to do that. [STATEMENTS.md](STATEMENTS.md) gives every
+statement in plain English and in maths, with the reason for each assumption.
 
-For the statements in ordinary notation, see [STATEMENTS.md](STATEMENTS.md).
+## What is proved
+
+1. **Pricing.** `p(φ) = σ/((σ-1)φ)` is the unique profit-maximizing price, and
+   maximized profit is `B φ^(σ-1) - fd`.
+2. **Free entry.** Zero cutoff profit and free entry imply `fd J(φd) = fe`, derived
+   from the firm's problem. A firm breaks even exactly when `φ ≥ φd`.
+3. **Properties of J.** `J` is continuous on `(0,∞)`, tends to `∞` at `0` and to `0`
+   at `∞`, and is strictly decreasing wherever it is positive.
+4. **Cutoff.** Exactly one `φd > 0` solves `fd J(φd) = fe`, and it does not depend
+   on `L`.
+5. **Equilibrium.** An equilibrium `(A, φd, Me)` exists and is unique, with
+   `Me = L/(σ(fe + fd(1 - G(φd))))` and `M = (1 - G(φd)) Me`, both positive.
+6. **Walras check.** In equilibrium `A = P^(σ-1)`, with `P` the CES price index.
+7. **Pareto.** The Pareto density satisfies every assumption on `g`. For `x ≥ φmin`,
+   `J(x) = (φmin/x)^k (σ-1)/(k-σ+1)`. The cutoff satisfies `φd ≥ φmin` exactly when
+   `fe(k-σ+1) ≤ fd(σ-1)`, and then
+   `φd = φmin (fd(σ-1)/(fe(k-σ+1)))^(1/k)`.
+8. **Open economy.** `φx = τ(fx/fd)^(1/(σ-1)) φd` and
+   `fd J(φd) + n fx J(φx) = fe`. The solution exists and is unique, and `φx > φd`.
+   The cutoff `φd` is at least its autarky level, and strictly higher exactly when
+   `J(φx) > 0`.
+
+A supplement proves that every integral in the definitions converges. This matters
+because Lean gives a divergent integral the value 0.
 
 ## Build
 
@@ -31,6 +52,7 @@ It downloads the Lean version named in `lean-toolchain`. From the project folder
 ```sh
 lake exe cache get   # download prebuilt Mathlib files
 lake build           # check this project
+bash scripts/check.sh   # also check for `sorry` and print the axioms used
 ```
 
 Do not skip the first command: without it, Lean compiles Mathlib from source,
@@ -53,6 +75,7 @@ skip this step.
 | File | Contents |
 | --- | --- |
 | [`Melitz/Definitions.lean`](Melitz/Definitions.lean) | Primitives, the firm's problem, equilibrium conditions, `J`, Pareto density, open economy |
+| [`Melitz/Lemmas.lean`](Melitz/Lemmas.lean) | Helper lemmas shared by several theorems |
 | [`Melitz/T1_Pricing.lean`](Melitz/T1_Pricing.lean) | Theorem 1: the markup price is the unique profit maximizer |
 | [`Melitz/T2_FreeEntry.lean`](Melitz/T2_FreeEntry.lean) | Theorem 2: zero cutoff profit and free entry give `fd * J(φd) = fe`; which firms produce |
 | [`Melitz/T3_J.lean`](Melitz/T3_J.lean) | Theorem 3a–d: continuity, limits and monotonicity of `J` |
@@ -63,6 +86,7 @@ skip this step.
 | [`Melitz/T8_OpenEconomy.lean`](Melitz/T8_OpenEconomy.lean) | Theorem 8a–f: domestic and export cutoffs, comparison with autarky; which firms produce and export |
 | [`Melitz/S_Integrability.lean`](Melitz/S_Integrability.lean) | Supplement: the integrals in the definitions converge |
 | [`Melitz.lean`](Melitz.lean) | Imports all of the above |
+| [`scripts/check.sh`](scripts/check.sh) | Builds, then checks for `sorry` and custom axioms |
 
 Here `J(x)` is the integral of `((φ/x)^(σ-1) - 1) g(φ)` over `φ > x`.
 
@@ -84,6 +108,22 @@ Here `J(x)` is the integral of `((φ/x)^(σ-1) - 1) g(φ)` over `φ > x`.
   the marginal producer.
 
 **Pareto case (Theorem 7):** shape `k > σ - 1` and lower bound `φmin > 0`.
+
+## Where the textbook version needs an extra condition
+
+- **Trade raises the cutoff strictly only if some firms export.** If productivity is
+  bounded and trade costs are high enough, `J(φx) = 0`, nobody exports, and the cutoff
+  stays at its autarky level.
+- **J is strictly decreasing only where it is positive.** With bounded productivity,
+  `J` is flat at 0 above the highest productivity.
+- **The Pareto closed form needs `fe(k-σ+1) ≤ fd(σ-1)`.** Otherwise `φd < φmin`, every
+  entrant produces, and the formula does not apply.
+- **`φx > φd` needs `τ^(σ-1) fx > fd`.** Defining `φd` by zero *domestic* profit is
+  also justified only under this condition.
+- **Average profit must be finite.** The `(σ-1)`-th moment of `g` has to exist; for
+  Pareto this means `k > σ-1`.
+
+In the other direction, `g > 0` everywhere is not needed.
 
 ## Not covered
 

@@ -1,6 +1,6 @@
-# Statements for approval (Stage 1)
+# The approved statements
 
-**Nothing here is proved yet.** Every theorem compiles with `sorry` in place of its proof. This file is for checking that the statements say what the economics says.
+These statements were approved before any proof was written and have not changed since. All of them are now proved. This file is for checking that they say what the economics says.
 
 Labour is the numeraire, so the wage is 1 throughout. The definitions are in [Melitz/Definitions.lean](Melitz/Definitions.lean).
 
@@ -211,7 +211,7 @@ Lean gives a divergent integral the value 0, which could make a definition silen
 
 ---
 
-## Choices to check
+## Modelling choices
 
 1. **Zero cutoff profit in the open economy uses domestic profit only.** Melitz (2003) treats fd as an overhead cost, so survival depends on total profit. `totalProfit` follows that, and `open_selection` proves that the two cutoffs coincide when τ^(σ-1)·fx > fd.
 2. **Producers are φ > φd, not φ ≥ φd.** One productivity level has zero mass, so no integral changes.
